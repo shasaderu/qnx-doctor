@@ -1,0 +1,11 @@
+[virtual=armle-v7,raw] .bootstrap = {
+    procnto
+    startup-imx6x
+}
+[+script] .script = {
+    devb-sdmmc-imx &
+    old_app &
+}
+old_app
+old_app
+[typoattr] libc.so

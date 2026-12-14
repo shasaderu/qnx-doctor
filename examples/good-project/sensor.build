@@ -1,0 +1,12 @@
+[virtual=aarch64le,raw] .bootstrap = {
+    startup-rpi5
+    PATH=/proc/boot procnto
+}
+[+script] .script = {
+    devc-pty &
+    sensor_server &
+}
+libc.so
+[type=link] /usr/lib/ldqnx.so.2=/proc/boot/libc.so
+devc-pty
+sensor_server

@@ -65,6 +65,23 @@ python3 -m qnx_doctor.cli examples/bad-project   # 9 errors, 11 warnings, with f
 python3 -m qnx_doctor.cli examples/good-project  # clean
 ```
 
+## Example output
+
+The bundled `examples/bad-project` is deliberately broken — a `common.mk`
+missing its QNX includes, an IFS buildfile that would boot to nothing, and
+Neutrino API misuse. Every finding names the file, line, rule, and a
+concrete `fix:`:
+
+![qnx-doctor on examples/bad-project: 9 errors, 11 warnings, each with a fix](docs/screenshots/bad-project.png)
+
+A clean project exits 0, so it drops straight into CI:
+
+![qnx-doctor on examples/good-project: 0 errors, exit code 0](docs/screenshots/good-project.png)
+
+`--format json` emits the same findings machine-readably for CI tooling:
+
+![qnx-doctor JSON output with summary counts and per-finding rule, severity, path, message, and fix](docs/screenshots/json-output.png)
+
 ## Tests
 
 ```sh
